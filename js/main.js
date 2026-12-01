@@ -24,7 +24,7 @@
     "GitKraken": "gitkraken-plain", "BitBucket": "bitbucket-original", "VSCode": "vscode-plain", "Jira": "jira-plain"
   };
   const skillChips = (arr) => `<div class="chips">${arr.map((t) =>
-    `<span class="chip chip--icon">${ICONS[t] ? `<i class="devicon-${ICONS[t]}" aria-hidden="true"></i>` : `<i class="chip__dot" aria-hidden="true"></i>`}${esc(t)}</span>`).join("")}</div>`;
+    `<span class="chip chip--icon">${ICONS[t] ? `<i class="devicon-${ICONS[t]} colored" aria-hidden="true"></i>` : `<i class="chip__dot" aria-hidden="true"></i>`}${esc(t)}</span>`).join("")}</div>`;
 
   /* ---------- Renderers par section ---------- */
   const renderers = {
@@ -46,14 +46,28 @@
     },
     projects() {
       if (!has(D.projects)) return "";
-      return `<div class="cards">${D.projects.map((x) => `
+      const links = (x) => has(x.links) ? `<div class="card__links">${x.links.map((l) => `<a href="${safeUrl(l.url)}"${ext(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>` : "";
+      const cover = (x) => x.image ? `<img src="${safeUrl(x.image)}" alt="Aperçu du projet ${esc(x.name)}" loading="lazy">` : `<div class="card__cover" aria-hidden="true"><b>${esc(x.name)}</b></div>`;
+      const featured = D.projects.filter((x) => x.featured);
+      const others = D.projects.filter((x) => !x.featured);
+      return `${featured.map((x) => `
+        <article class="feature">
+          <div class="feature__cover">${x.image ? `<img src="${safeUrl(x.image)}" alt="Aperçu du projet ${esc(x.name)}" loading="lazy">` : `<b aria-hidden="true">${esc(x.name)}</b>`}
+            <span class="feature__badge">Projet phare${x.year ? ` · ${esc(x.year)}` : ""}</span></div>
+          <div class="feature__body"><h3 class="feature__title">${esc(x.name)}</h3>
+          <p class="feature__desc">${esc(x.description)}</p>
+          ${has(x.tags) ? chips(x.tags, "chip--sm") : ""}
+          ${links(x)}
+          </div></article>`).join("")}
+      ${featured.length && others.length ? `<h3 class="subhead">Autres projets</h3>` : ""}
+      ${others.length ? `<div class="cards">${others.map((x) => `
         <article class="card">
-          ${x.image ? `<img src="${safeUrl(x.image)}" alt="Aperçu du projet ${esc(x.name)}" loading="lazy">` : `<div class="card__cover" aria-hidden="true"><b>${esc(x.name)}</b></div>`}
+          ${cover(x)}
           <div class="card__body"><div class="card__top"><h3 class="card__title">${esc(x.name)}</h3>${x.year ? `<span class="card__year">${esc(x.year)}</span>` : ""}</div>
           <p class="card__desc">${esc(x.description)}</p>
           ${has(x.tags) ? chips(x.tags, "chip--sm") : ""}
-          ${has(x.links) ? `<div class="card__links">${x.links.map((l) => `<a href="${safeUrl(l.url)}"${ext(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
-          </div></article>`).join("")}</div>`;
+          ${links(x)}
+          </div></article>`).join("")}</div>` : ""}`;
     },
     experience() {
       if (!has(D.experiences)) return "";

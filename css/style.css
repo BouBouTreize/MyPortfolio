@@ -151,7 +151,14 @@ img { max-width: 100%; display: block; }
   padding: 5px 14px; border-radius: 999px; border: 2px solid var(--on);
   background: #fff; color: var(--on); font-weight: 600; font-size: 15px;
 }
-.chip--sm { padding: 2px 11px; font-size: 14px; background: transparent; color: var(--ink); border-color: var(--edge); }
+.chip--sm {
+  padding: 2px 11px; font-size: 14px; font-weight: 700;
+  background: var(--t, var(--yellow)); color: var(--on); border-color: var(--edge); box-shadow: 2px 2px 0 var(--edge);
+}
+.chip--sm:nth-child(5n+2) { --t: var(--mint); }
+.chip--sm:nth-child(5n+3) { --t: var(--pink); }
+.chip--sm:nth-child(5n+4) { --t: var(--lilac); }
+.chip--sm:nth-child(5n+5) { --t: var(--blue); color: #fff; }
 .chip--icon i[class^="devicon"] { font-size: 19px; }
 .chip__dot { width: 8px; height: 8px; border-radius: 2px; background: var(--on); transform: rotate(45deg); }
 
@@ -205,6 +212,36 @@ img { max-width: 100%; display: block; }
 .card__year { font-weight: 700; font-size: 14px; }
 .card__desc { margin: 0; flex: 1; font-size: 16.5px; color: var(--muted); }
 .card__links { display: flex; gap: 16px; font-weight: 700; }
+
+/* ---------- Projet phare ---------- */
+.feature {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); overflow: hidden;
+  background: var(--surface); border: 3px solid var(--edge); border-radius: 28px; box-shadow: 10px 10px 0 var(--edge);
+}
+.feature__cover {
+  position: relative; display: grid; place-items: center; min-height: 320px; overflow: hidden;
+  background: var(--blue); border-right: 3px solid var(--edge);
+  background-image: radial-gradient(#fff3 2px, transparent 2.5px); background-size: 22px 22px;
+}
+.feature__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feature__cover b {
+  font-size: clamp(72px, 11vw, 132px); font-weight: 800; letter-spacing: -.05em; line-height: 1;
+  color: var(--yellow); text-shadow: .05em .05em 0 var(--on); transform: rotate(-5deg);
+}
+.feature__badge {
+  position: absolute; top: 20px; left: 20px; padding: 6px 14px; border-radius: 999px;
+  background: var(--pink); color: var(--on); font-weight: 800; font-size: 15px;
+  border: 3px solid var(--on); box-shadow: 3px 3px 0 var(--on); transform: rotate(-3deg);
+}
+.feature__body { display: flex; flex-direction: column; gap: 16px; padding: 32px 34px 34px; }
+.feature__title { margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.feature__desc { margin: 0; color: var(--muted); }
+.subhead {
+  display: inline-block; margin: 64px 0 28px; padding: 4px 16px;
+  font-size: 26px; font-weight: 800; letter-spacing: -.02em;
+  background: var(--mint); color: var(--on); border: 3px solid var(--edge); border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--edge); transform: rotate(1.5deg);
+}
 
 /* ---------- Expérience / Formation ---------- */
 .timeline { display: grid; gap: 28px; }
@@ -262,6 +299,9 @@ img { max-width: 100%; display: block; }
   .hero__frame { order: -1; width: 220px; margin-left: 8px; }
   .hero__tag--a { left: -12px; } .hero__tag--b { right: -16px; }
   .skills__row, .tl { grid-template-columns: 1fr; gap: 14px; }
+  .feature { grid-template-columns: 1fr; }
+  .feature__cover { min-height: 220px; border-right: 0; border-bottom: 3px solid var(--edge); }
+  .feature__body { padding: 24px 22px 26px; }
   .section { padding-top: 72px; }
   .nav { gap: 10px; }
   .nav__brand { font-size: 18px; }
