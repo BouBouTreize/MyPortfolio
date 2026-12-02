@@ -70,6 +70,16 @@ img { max-width: 100%; display: block; }
 .section:nth-of-type(4n+3) { --c: var(--mint); }
 .section:nth-of-type(4n+4) { --c: var(--lilac); }
 .section__head { margin-bottom: 40px; }
+/* 3e aplat de fond pleine largeur (après le hero bleu et le fond lilas) */
+#projects {
+  margin-top: 96px; padding-bottom: 110px;
+  background-color: var(--pink); color: var(--on);
+  background-image: radial-gradient(#fff4 2px, transparent 2.5px); background-size: 24px 24px;
+  border-block: 3px solid var(--edge);
+}
+#projects .card, #projects .feature { color: var(--ink); }
+#projects .section__title { background: var(--yellow); }
+#projects .subhead { background: var(--blue); color: #fff; }
 .section__title {
   display: inline-block; margin: 0; padding: .05em .35em .12em;
   font-size: clamp(38px, 7vw, 68px); line-height: 1; font-weight: 800; letter-spacing: -.035em;
@@ -303,6 +313,7 @@ img { max-width: 100%; display: block; }
   .feature__cover { min-height: 220px; border-right: 0; border-bottom: 3px solid var(--edge); }
   .feature__body { padding: 24px 22px 26px; }
   .section { padding-top: 72px; }
+  #projects { margin-top: 72px; padding-bottom: 80px; }
   .nav { gap: 10px; }
   .nav__brand { font-size: 18px; }
 }
