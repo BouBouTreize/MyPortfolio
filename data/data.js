@@ -86,7 +86,7 @@ window.PORTFOLIO = {
     {
       name: "JingleWar",
       year: "2026",
-      description: "Jeu en voxel développé sur Unity en seulement 35h lors de la GameJam de Noël « Merry Crashmas » à Epitech Marseille : attrape les cadeaux, percute les lutins et revends tout !",
+      description: "Jeu en voxel développé sur Unity en seulement 35h lors de la GameJam de Noël « Merry Crashmas » à Epitech Marseille",
       tags: ["Unity", "Voxel", "GameJam"],
       image: "assets/img/jinglewar.jpg",
       video: "assets/videos/jinglewar-trailer.mp4",
