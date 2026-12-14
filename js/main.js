@@ -47,7 +47,7 @@
     projects() {
       if (!has(D.projects)) return "";
       const links = (x) => has(x.links) ? `<div class="card__links">${x.links.map((l) => `<a href="${safeUrl(l.url)}"${ext(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>` : "";
-      const cover = (x) => x.image ? `<img src="${safeUrl(x.image)}" alt="Aperçu du projet ${esc(x.name)}" loading="lazy">` : `<div class="card__cover" aria-hidden="true"><b>${esc(x.name)}</b></div>`;
+      const cover = (x) => x.video ? `<video src="${safeUrl(x.video)}"${x.image ? ` poster="${safeUrl(x.image)}"` : ""} controls playsinline preload="none" aria-label="Trailer du projet ${esc(x.name)}"></video>` : x.image ? `<img src="${safeUrl(x.image)}" alt="Aperçu du projet ${esc(x.name)}" loading="lazy">` : `<div class="card__cover" aria-hidden="true"><b>${esc(x.name)}</b></div>`;
       const featured = D.projects.filter((x) => x.featured);
       const others = D.projects.filter((x) => !x.featured);
       return `${featured.map((x) => `

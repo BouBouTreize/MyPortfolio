@@ -70,6 +70,7 @@ window.PORTFOLIO = {
 
   /* ---------- Projets ----------
      image : "assets/img/mon-projet.png" (optionnel)
+     video : "assets/videos/mon-trailer.mp4" (optionnel, image sert de miniature)
      links : [{ label, url }] (optionnel)
      featured : true → affiché en grand, séparé des autres projets  */
   projects: [
@@ -80,6 +81,15 @@ window.PORTFOLIO = {
       description: "Application d'escalade en bloc : à partir d'une très courte vidéo d'une voie filmée au téléphone, elle génère un environnement 3D où un avatar aux proportions de l'utilisateur grimpe la voie pour lui montrer la marche à suivre. Pause à tout moment pour voir les muscles sollicités, notation de la voie sur plusieurs critères (force, endurance…) et mode AR. Une fonction « coach » suit les voies réussies et le nombre d'essais, résume les performances et propose un planning et des exercices de renforcement. Pensée aussi comme un service à greffer aux applications des salles d'escalade.",
       tags: ["3D", "AR", "Application mobile"],
       image: "",
+      links: []
+    },
+    {
+      name: "JingleWar",
+      year: "2026",
+      description: "Jeu en voxel développé sur Unity en seulement 35h lors de la GameJam de Noël « Merry Crashmas » à Epitech Marseille : attrape les cadeaux, percute les lutins et revends tout !",
+      tags: ["Unity", "Voxel", "GameJam"],
+      image: "assets/img/jinglewar.jpg",
+      video: "assets/videos/jinglewar-trailer.mp4",
       links: []
     },
     {

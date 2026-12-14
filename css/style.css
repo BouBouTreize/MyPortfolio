@@ -214,6 +214,7 @@ img { max-width: 100%; display: block; }
 .card:nth-child(4n+4) { --c: var(--lilac); }
 .card:hover { transform: translate(5px, 5px); box-shadow: 3px 3px 0 var(--edge); }
 .card > img, .card__cover { aspect-ratio: 16/10; width: 100%; object-fit: cover; border-bottom: 3px solid var(--edge); background: var(--c); }
+.card > video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; border-bottom: 3px solid var(--edge); }
 .card__cover { display: grid; place-items: center; padding: 16px; overflow: hidden; }
 .card__cover b { font-size: clamp(44px, 7vw, 64px); font-weight: 800; letter-spacing: -.04em; color: var(--on); transform: rotate(-4deg); text-shadow: 4px 4px 0 #fff8; }
 .card__body { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 24px; flex: 1; }
